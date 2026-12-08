@@ -2,7 +2,6 @@
 name = "app"
 version = "0.1.0"
 description = ""
-readme = "README.md"
 requires-python = ">=3.14,<4.0"
 dependencies = [
     "fastapi[standard]>=0.141.1,<1.0.0",
@@ -14,12 +13,27 @@ dependencies = [
     "alembic>=1.19.1,<2.0.0",
     "httpx<1.0.0,>=0.25.1",
     "psycopg[binary]>=3.3.6,<4.0.0",
-    "sqlmodel>=0.0.46,<1.0.0",
     "pydantic-settings<3.0.0,>=2.2.1",
     "sentry-sdk[fastapi]>=2.70.0,<3.0.0",
     "pyjwt>=2.15.0,<3.0.0",
     "pwdlib[argon2,bcrypt]>=0.3.1",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "asyncpg>=0.32.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "ty>=1.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.ruff]
 
@@ -54,7 +68,7 @@ select = [
     "RSE",  # flake8-raise
     "RET",  # flake8-return
     "SIM",  # flake8-simplify
-    # "TID",  # flake8-tidy-imports (only for 3.15)
+    "TID",  # flake8-tidy-imports (only for 3.15)
     "F",  # pyflakes
     "TD",  # flake8-todos
     "E",  # pycodestyle errors
@@ -64,23 +78,42 @@ select = [
     "PERF", # Perflint
     "W",  # pycodestyle warnings
     "DOC",  # pydoclint
-    "D",  # pydocstyle
     "UP",  # pyupgrade
     "FURB", # refurb
     "RUF",  # Ruff-specific
 ]
 ignore = [
+    "S105",
     "E501",  # line too long
-    "D100",  # missing docstring in public module
-    "D104",  # missing docstring in public package
 ]
-
-[tool.ruff.lint.flake8-unused-arguments]
-ignore-variadic-names = true
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S311"]
+
+
 [tool.basedpyright]
 typeCheckingMode = "basic"
 ignore = ["./app/alembic"]
+venvPath = ".."
+venv = ".venv"
+
+[tool.coverage.run]
+source = ["app"]
+core = "ctrace"
+
+[tool.coverage.report]
+show_missing = true
+sort = "-Cover"
+
+[tool.coverage.html]
+show_contexts = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+
+addopts = "--cov=app --cov-report=term-missing --cov-report=html --cov-context=test"
