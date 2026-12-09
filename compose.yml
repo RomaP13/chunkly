@@ -1,16 +1,45 @@
 services:
+  db:
+    image: postgres:18
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 10s
+    volumes:
+      - app-db-data:/var/lib/postgresql
+    environment:
+      - POSTGRES_HOST=${POSTGRES_HOST:?Variable not set}
+      - POSTGRES_PORT=${POSTGRES_PORT:?Variable not set}
+      - POSTGRES_USER=${POSTGRES_USER:?Variable not set}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Variable not set}
+      - POSTGRES_DB=${POSTGRES_DB:?Variable not set}
+
   backend:
     image: backend:latest
-    environment:
-      PROJECT_NAME: ${PROJECT_NAME:?Variable not set}
-      SECRET_KEY: ${SECRET_KEY:?Variable not set}
-
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health/live"]
       interval: 10s
       timeout: 5s
       retries: 5
+    environment:
+      - PROJECT_NAME=${PROJECT_NAME:?Variable not set}
+      - SECRET_KEY=${SECRET_KEY:?Variable not set}
+      - POSTGRES_HOST=${POSTGRES_HOST:?Variable not set}
+      - POSTGRES_PORT=${POSTGRES_PORT:?Variable not set}
+      - POSTGRES_USER=${POSTGRES_USER:?Variable not set}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Variable not set}
+      - POSTGRES_DB=${POSTGRES_DB:?Variable not set}
+      - FIRST_SUPERUSER=${FIRST_SUPERUSER:?Variable not set}
+      - FIRST_SUPERUSER_PASSWORD=${FIRST_SUPERUSER_PASSWORD:?Variable not set}
 
-    build:
-      context: .
-      dockerfile: backend/Dockerfile
+volumes:
+  app-db-data:
