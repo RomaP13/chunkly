@@ -1,22 +1,18 @@
 [dependency-groups]
 dev = []
 
-[tool.uv.workspace]
-members = ["backend"]
+[tool.uv]
+workspace.members = [ "backend" ]
 
-[tool.typos.files]
-extend-exclude = [
-    "uv.lock",
-    "backend/htmlcov/",
+[tool.typos]
+files.extend-exclude = [
+  "uv.lock",
+  "backend/htmlcov/",
 ]
-
-[tool.typos.default]
-extend-ignore-re = [
-    # GitHub usernames in @mentions
-    "@[a-zA-Z0-9](?:-?[a-zA-Z0-9])*",
-    # Name of the package in the PR title
-    "Bump certifi ",
+default.extend-ignore-re = [
+  # GitHub usernames in @mentions
+  "@[a-zA-Z0-9](?:-?[a-zA-Z0-9])*",
+  # Name of the package in the PR title
+  "Bump certifi ",
 ]
-
-[tool.typos.default.extend-identifiers]
-alls = "alls"
+default.extend-identifiers.alls = "alls"

@@ -1,119 +1,109 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
+
 [project]
 name = "app"
 version = "0.1.0"
 description = ""
 requires-python = ">=3.14,<4.0"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
 dependencies = [
-    "fastapi[standard]>=0.141.1,<1.0.0",
-    "python-multipart<1.0.0,>=0.0.27",
-    "email-validator<3.0.0.0,>=2.1.0.post1",
-    "pydantic>=2.13.5",
-    "emails>=1.1.2,<2.0",
-    "jinja2<4.0.0,>=3.1.4",
-    "alembic>=1.19.1,<2.0.0",
-    "httpx<1.0.0,>=0.25.1",
-    "psycopg[binary]>=3.3.6,<4.0.0",
-    "pydantic-settings<3.0.0,>=2.2.1",
-    "sentry-sdk[fastapi]>=2.70.0,<3.0.0",
-    "pyjwt>=2.15.0,<3.0.0",
-    "pwdlib[argon2,bcrypt]>=0.3.1",
-    "sqlalchemy[asyncio]>=2.1.9",
-    "asyncpg>=0.32.0",
+  "alembic>=1.19.1,<2",
+  "asyncpg>=0.32",
+  "email-validator<3,>=2.1.0.post1",
+  "emails>=1.1.2,<2",
+  "fastapi[standard]>=0.141.1,<1",
+  "httpx<1,>=0.25.1",
+  "jinja2<4,>=3.1.4",
+  "psycopg[binary]>=3.3.6,<4",
+  "pwdlib[argon2,bcrypt]>=0.3.1",
+  "pydantic>=2.13.5",
+  "pydantic-settings<3,>=2.2.1",
+  "pyjwt>=2.15,<3",
+  "python-multipart<1,>=0.0.27",
+  "sentry-sdk[fastapi]>=2.70,<3",
+  "sqlalchemy[asyncio]>=2.1.9",
 ]
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.7.0",
-    "pytest>=9.2.0",
-    "pytest-asyncio>=1.5.0",
-    "pytest-cov>=7.1.0",
-    "ruff>=0.17.6",
-    "ty>=1.3.0",
+  "pre-commit>=4.7",
+  "pytest>=9.2",
+  "pytest-asyncio>=1.5",
+  "pytest-cov>=7.1",
+  "ruff>=0.17.6",
+  "ty>=1.3",
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [tool.ruff]
-
-exclude = ["alembic"]
-
+target-version = "py314"
 # Same as Black.
 line-length = 88
 indent-width = 4
-
-target-version = "py314"
-
-[tool.ruff.lint]
-select = [
-    # "ERA", # eraticate
-    "FAST",  # FastAPI
-    "ANN",  # flake8-annotations
-    "ASYNC",  # flake8-async
-    "S", # flake8-bandit
-    "BLE",  # flake8-blind-except
-    "FBT",  # flake8-boolean-trap
-    "B",  # flake8-bugbear
-    "A",  # flake8-builtins
-    "C4",  # flake8-comprehensions
-    "DTZ",  # flake8-datetimez
-    "EM",  # flake8-errmsg
-    "FA",  # flake8-future-annotations
-    "ICN",  # flake8-import-conventions
-    "LOG",  # flake8-logging
-    "G",  # flake8-logging-format
-    "PIE",  # flake8-pie
-    "PT",  # flake8-pytest-style
-    "RSE",  # flake8-raise
-    "RET",  # flake8-return
-    "SIM",  # flake8-simplify
-    "TID",  # flake8-tidy-imports (only for 3.15)
-    "F",  # pyflakes
-    "TD",  # flake8-todos
-    "E",  # pycodestyle errors
-    "PTH",  # flake8-use-pathlib
-    "C90",  # mccabe
-    "N",  # pep8-naming
-    "PERF", # Perflint
-    "W",  # pycodestyle warnings
-    "DOC",  # pydoclint
-    "UP",  # pyupgrade
-    "FURB", # refurb
-    "RUF",  # Ruff-specific
+exclude = [ "alembic" ]
+lint.select = [
+  "A",     # flake8-builtins
+  "ANN",   # flake8-annotations
+  "ASYNC", # flake8-async
+  "B",     # flake8-bugbear
+  "BLE",   # flake8-blind-except
+  "C4",    # flake8-comprehensions
+  "C90",   # mccabe
+  "DOC",   # pydoclint
+  "DTZ",   # flake8-datetimez
+  "E",     # pycodestyle errors
+  "EM",    # flake8-errmsg
+  "F",     # pyflakes
+  "FA",    # flake8-future-annotations
+  # "ERA", # eraticate
+  "FAST",  # FastAPI
+  "FBT",   # flake8-boolean-trap
+  "FURB",  # refurb
+  "G",     # flake8-logging-format
+  "ICN",   # flake8-import-conventions
+  "LOG",   # flake8-logging
+  "N",     # pep8-naming
+  "PERF",  # Perflint
+  "PIE",   # flake8-pie
+  "PT",    # flake8-pytest-style
+  "PTH",   # flake8-use-pathlib
+  "RET",   # flake8-return
+  "RSE",   # flake8-raise
+  "RUF",   # Ruff-specific
+  "S",     # flake8-bandit
+  "SIM",   # flake8-simplify
+  "TD",    # flake8-todos
+  "TID",   # flake8-tidy-imports (only for 3.15)
+  "UP",    # pyupgrade
+  "W",     # pycodestyle warnings
 ]
-ignore = [
-    "S105",
-    "E501",  # line too long
+lint.ignore = [
+  "E501", # line too long
+  "S105",
 ]
+lint.per-file-ignores."tests/**/*.py" = [ "S101", "S311" ]
+lint.pydocstyle.convention = "google"
 
-[tool.ruff.lint.pydocstyle]
-convention = "google"
+[tool.pytest]
+ini_options.addopts = "--cov=app --cov-report=term-missing --cov-report=html --cov-context=test"
+ini_options.asyncio_default_fixture_loop_scope = "session"
+ini_options.asyncio_default_test_loop_scope = "session"
+ini_options.asyncio_mode = "auto"
 
-[tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["S101", "S311"]
-
+[tool.coverage]
+run.source = [ "app" ]
+run.core = "ctrace"
+report.show_missing = true
+report.sort = "-Cover"
+html.show_contexts = true
 
 [tool.basedpyright]
-typeCheckingMode = "basic"
-ignore = ["./app/alembic"]
-venvPath = ".."
 venv = ".venv"
-
-[tool.coverage.run]
-source = ["app"]
-core = "ctrace"
-
-[tool.coverage.report]
-show_missing = true
-sort = "-Cover"
-
-[tool.coverage.html]
-show_contexts = true
-
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-asyncio_default_fixture_loop_scope = "session"
-asyncio_default_test_loop_scope = "session"
-
-addopts = "--cov=app --cov-report=term-missing --cov-report=html --cov-context=test"
+venvPath = ".."
+typeCheckingMode = "basic"
+ignore = [ "./app/alembic" ]
