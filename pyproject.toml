@@ -8,6 +8,7 @@ workspace.members = [ "backend" ]
 files.extend-exclude = [
   "uv.lock",
   "backend/htmlcov/",
+  "backend/app/alembic/",
 ]
 default.extend-ignore-re = [
   # GitHub usernames in @mentions
