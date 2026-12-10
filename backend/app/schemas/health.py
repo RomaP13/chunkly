@@ -1,7 +1,14 @@
+from typing import Literal
+
 from pydantic import BaseModel
 
 
-class HealthCheck(BaseModel):
-    """Response model to validate and return when performing a health check."""
+class HealthInfo(BaseModel):
+    name: str
+    version: str
+    environment: Literal["test", "development", "staging", "production"]
 
-    status: str = "OK"
+
+class HealthCheck(BaseModel):
+    status: str
+    database: str | None = None
