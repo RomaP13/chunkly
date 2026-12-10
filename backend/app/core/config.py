@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     PROJECT_NAME: str
     """Project name"""
 
+    VERSION: str = "0.1.0"
+    """Project version"""
+
     ENVIRONMENT: Literal["test", "development", "staging", "production"] = "development"
     """Runtime environment"""
 
