@@ -20,5 +20,7 @@ services:
             - .venv
         - path: ./backend/pyproject.toml
           action: rebuild
+    volumes:
+      - ./backend/tests:/app/backend/tests
     environment:
       - ENVIRONMENT=development
