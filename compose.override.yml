@@ -1,11 +1,11 @@
 services:
+  db:
+    ports:
+      - "5432:5432"
+
   backend:
     ports:
       - "8000:8000"
-    build:
-      context: .
-      dockerfile: backend/Dockerfile
-    # command: sleep infinity  # Infinite loop to keep container alive doing nothing
     command:
       - fastapi
       - dev
@@ -21,4 +21,4 @@ services:
         - path: ./backend/pyproject.toml
           action: rebuild
     environment:
-      FASTAPI_ENV: "development"
+      - ENVIRONMENT=development
