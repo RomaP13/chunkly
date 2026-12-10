@@ -23,6 +23,8 @@ class UserRead(UserBase):
     is_active: bool
     is_superuser: bool
     created_at: datetime
+    updated_at: datetime
+    last_login_at: datetime | None
 
     model_config = ConfigDict(from_attributes=True)
 

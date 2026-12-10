@@ -1,4 +1,5 @@
 import asyncio
+from datetime import UTC, datetime
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,5 +31,6 @@ async def authenticate(session: AsyncSession, email: str, password: str) -> User
 
     if new_hash:
         user.hashed_password = new_hash
-        await session.commit()
+    user.last_login_at = datetime.now(UTC)
+    await session.commit()
     return user
