@@ -17,13 +17,7 @@ jobs:
     services:
       db:
         image: postgres:18
-        healthcheck:
-          test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
-          interval: 10s
-          retries: 5
-          start_period: 30s
-          timeout: 10s
-        environment:
+        env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: app
